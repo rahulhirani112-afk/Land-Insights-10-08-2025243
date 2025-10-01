@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Property Exporter with S3 Sync",
+  "version": "3.0",
+  "description": "Auto-fill county from list, export properties, and sync to S3.",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*.s3.*.amazonaws.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["all_counties.csv"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
